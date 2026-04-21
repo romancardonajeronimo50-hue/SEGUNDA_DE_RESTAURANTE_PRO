@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GyozaPOS Signature</title>
+  <meta name="description" content="Sistema POS académico para restaurante con enfoque visual, operativo y profesional." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="assets/img/brand-mark.svg" alt="Logo del sistema" class="brand-logo" />
+        <div>
+          <h1>GyozaPOS Signature</h1>
+          <p>Operación, cocina y ventas en un solo panel</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <button class="nav-link active" data-view="dashboard" type="button"><span class="nav-icon">01</span><span>Resumen</span></button>
+        <button class="nav-link" data-view="mesas" type="button"><span class="nav-icon">02</span><span>Mesas</span></button>
+        <button class="nav-link" data-view="cocina" type="button"><span class="nav-icon">03</span><span>Cocina</span></button>
+        <button class="nav-link" data-view="compras" type="button"><span class="nav-icon">04</span><span>Compras</span></button>
+        <button class="nav-link" data-view="ventas" type="button"><span class="nav-icon">05</span><span>Ventas</span></button>
+        <button class="nav-link" data-view="catalogo" type="button"><span class="nav-icon">06</span><span>Catálogo</span></button>
+      </nav>
+
+      <div class="sidebar-highlight">
+        <span class="eyebrow">Proyecto académico</span>
+        <h3>Base visual y funcional para presentar un restaurante digital de forma seria.</h3>
+        <p>Incluye flujo de salón, cocina, compras, ventas y persistencia local para una demostración completa.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="avatar" id="userInitials">GP</div>
+          <div>
+            <strong id="userName">Invitado</strong>
+            <p id="userRole">Sin sesión</p>
+          </div>
+        </div>
+        <div class="project-credit">
+          <span>Equipo</span>
+          <strong>J. Roman Cardona · J. E. Rendon A.</strong>
+        </div>
+        <button class="btn btn-secondary btn-full" id="logoutBtn" type="button">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-main">
+          <button class="icon-btn mobile-only" id="toggleSidebar" aria-label="Abrir menú" type="button">☰</button>
+          <div>
+            <h2 id="viewTitle">Resumen del negocio</h2>
+            <p id="viewSubtitle">Lectura general del restaurante con indicadores, actividad y foco operativo.</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="info-chip">
+            <span>Hora del sistema</span>
+            <strong id="liveClock">--:--</strong>
+          </div>
+          <span class="badge badge-success" id="sessionBadge">Sistema local listo</span>
+          <button class="btn btn-ghost" id="resetDemoBtn" type="button">Reiniciar demo</button>
+        </div>
+      </header>
+
+      <section id="dashboardView" class="view active">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <span class="eyebrow">Panel operativo premium</span>
+            <h3>Un sistema POS académico con estética de presentación y flujo real para restaurante.</h3>
+            <p>
+              Organizamos la operación en módulos claros: mesas, cocina, compras, ventas y catálogo.
+              La intención de esta versión es mostrar una solución más madura, visualmente fuerte y lista para exposición.
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-view-link="mesas" type="button">Abrir mesas</button>
+              <button class="btn btn-secondary" data-view-link="cocina" type="button">Ir a cocina</button>
+              <button class="btn btn-ghost" data-view-link="ventas" type="button">Ver ventas</button>
+            </div>
+
+            <div class="hero-tags">
+              <span>Persistencia local</span>
+              <span>Flujo POS</span>
+              <span>Diseño responsive</span>
+              <span>Gestión operativa</span>
+            </div>
+          </div>
+
+          <div class="hero-side">
+            <article class="signal-card">
+              <span class="signal-label">Estado general</span>
+              <strong id="heroSales">$0</strong>
+              <p>Ingresos acumulados en pedidos pagados.</p>
+            </article>
+            <article class="signal-card highlight">
+              <span class="signal-label">Foco inmediato</span>
+              <strong id="heroFocus">0 pedidos</strong>
+              <p id="heroFocusText">Sin tareas activas en cocina.</p>
+            </article>
+            <article class="signal-card">
+              <span class="signal-label">Servicio</span>
+              <strong id="heroOccupancy">0 mesas</strong>
+              <p id="heroOccupancyText">Sin mesas activas en sala.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="grid-two">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <span class="section-kicker">Actividad</span>
+                <h3>Bitácora reciente</h3>
+              </div>
+              <span class="badge">LocalStorage</span>
+            </div>
+            <div id="activityFeed" class="activity-feed"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <span class="section-kicker">Lectura rápida</span>
+                <h3>Indicadores clave</h3>
+              </div>
+              <span class="badge badge-info">Hoy</span>
+            </div>
+            <div id="quickInsights" class="list-stack"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="mesasView" class="view">
+        <div class="section-head">
+          <div>
+            <h3>Gestión de mesas</h3>
+            <p>Filtra por estado, localiza una mesa rápido y controla el pedido desde un solo punto.</p>
+          </div>
+          <button class="btn btn-primary" id="newOrderBtn" type="button">Nuevo pedido rápido</button>
+        </div>
+
+        <div class="toolbar card compact-card">
+          <label class="toolbar-field">
+            Buscar mesa
+            <input type="search" id="tableSearchInput" placeholder="Mesa 1, Laura, pedido..." />
+          </label>
+          <label class="toolbar-field">
+            Estado
+            <select id="tableStatusFilter">
+              <option value="todos">Todos</option>
+              <option value="libre">Libre</option>
+              <option value="ocupada">Ocupada</option>
+              <option value="abierto">Abierto</option>
+              <option value="en cocina">En cocina</option>
+              <option value="en espera">En espera</option>
+              <option value="listo">Listo</option>
+              <option value="pagado">Pagado</option>
+            </select>
+          </label>
+          <div class="toolbar-summary" id="tableFiltersSummary">0 mesas visibles</div>
+        </div>
+
+        <div id="mesasGrid" class="mesas-grid"></div>
+      </section>
+
+      <section id="cocinaView" class="view">
+        <div class="section-head">
+          <div>
+            <h3>Panel de cocina</h3>
+            <p>Seguimiento claro del flujo de preparación con acceso rápido a cada pedido.</p>
+          </div>
+          <button class="btn btn-secondary" id="refreshKitchenBtn" type="button">Actualizar vista</button>
+        </div>
+
+        <div class="toolbar card compact-card">
+          <label class="toolbar-field full-width">
+            Buscar pedido o mesa
+            <input type="search" id="kitchenSearchInput" placeholder="Pedido 5002, Mesa 4, Camilo..." />
+          </label>
+          <div class="toolbar-summary" id="kitchenMetrics">Sin datos de cocina</div>
+        </div>
+
+        <div id="kitchenBoard" class="kitchen-board"></div>
+      </section>
+
+      <section id="comprasView" class="view">
+        <div class="section-head">
+          <div>
+            <h3>Compras e inventario</h3>
+            <p>Registro simple de abastecimiento con control visual del histórico y resumen del gasto.</p>
+          </div>
+        </div>
+
+        <div class="grid-two">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <span class="section-kicker">Registro</span>
+                <h3>Nueva compra</h3>
+              </div>
+              <span class="badge badge-warning">Operación interna</span>
+            </div>
+            <form id="purchaseForm" class="form-grid">
+              <label>
+                Insumo
+                <input type="text" id="purchaseItem" placeholder="Ej: Harina, pollo, bebidas" required />
+              </label>
+              <label>
+                Proveedor
+                <input type="text" id="purchaseSupplier" placeholder="Ej: Distribuidora Central" required />
+              </label>
+              <label>
+                Cantidad
+                <input type="number" id="purchaseQty" min="1" value="1" required />
+              </label>
+              <label>
+                Valor unitario
+                <input type="number" id="purchaseUnitPrice" min="0" step="0.01" value="0" required />
+              </label>
+              <label class="full">
+                Observación
+                <textarea id="purchaseNote" rows="3" placeholder="Detalles opcionales de la compra"></textarea>
+              </label>
+              <div class="full">
+                <button class="btn btn-primary" type="submit">Guardar compra</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <span class="section-kicker">Control</span>
+                <h3>Resumen de compras</h3>
+              </div>
+              <span class="badge badge-danger" id="purchaseTotalBadge">$0</span>
+            </div>
+            <div id="purchaseSummary" class="list-stack"></div>
+          </section>
+        </div>
+
+        <section class="card mt-16">
+          <div class="card-header">
+            <div>
+              <span class="section-kicker">Historial</span>
+              <h3>Compras registradas</h3>
+            </div>
+            <span class="badge">Últimos movimientos</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Insumo</th>
+                  <th>Proveedor</th>
+                  <th>Cantidad</th>
+                  <th>Valor unitario</th>
+                  <th>Total</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="purchasesTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="ventasView" class="view">
+        <div class="section-head">
+          <div>
+            <h3>Ventas y facturación</h3>
+            <p>Consulta cierres, método de pago y balance comercial del día.</p>
+          </div>
+        </div>
+
+        <div class="toolbar card compact-card">
+          <label class="toolbar-field full-width">
+            Buscar venta
+            <input type="search" id="salesSearchInput" placeholder="Mesa 8, Camilo, efectivo..." />
+          </label>
+          <div class="toolbar-summary" id="salesSummaryInline">0 ventas visibles</div>
+        </div>
+
+        <div class="grid-two">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <span class="section-kicker">Ventas</span>
+                <h3>Resumen de facturación</h3>
+              </div>
+              <span class="badge badge-success" id="salesTotalBadge">$0</span>
+            </div>
+            <div id="salesSummary" class="list-stack"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <span class="section-kicker">Balance</span>
+                <h3>Compraventa</h3>
+              </div>
+              <span class="badge badge-info">Margen estimado</span>
+            </div>
+            <div id="tradeSummary" class="list-stack"></div>
+          </section>
+        </div>
+
+        <section class="card mt-16">
+          <div class="card-header">
+            <div>
+              <span class="section-kicker">Pagos</span>
+              <h3>Pedidos facturados</h3>
+            </div>
+            <span class="badge" id="paymentMethodSummary">Sin pagos</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Mesa</th>
+                  <th>Responsable</th>
+                  <th>Productos</th>
+                  <th>Método</th>
+                  <th>Estado</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="salesTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="catalogoView" class="view">
+        <div class="section-head">
+          <div>
+            <h3>Catálogo del restaurante</h3>
+            <p>Menú base para construir pedidos con mejor lectura visual y filtros por categoría.</p>
+          </div>
+        </div>
+
+        <div class="toolbar card compact-card">
+          <label class="toolbar-field">
+            Buscar producto
+            <input type="search" id="catalogSearchInput" placeholder="Gyoza, ramen, bebidas..." />
+          </label>
+          <label class="toolbar-field">
+            Categoría
+            <select id="catalogCategoryFilter">
+              <option value="todas">Todas</option>
+            </select>
+          </label>
+          <div class="toolbar-summary" id="catalogSummary">0 productos visibles</div>
+        </div>
+
+        <div id="menuGrid" class="menu-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal modal-small login-modal">
+      <div class="login-visual">
+        <img src="assets/img/brand-mark.svg" alt="Logo del sistema" class="login-logo" />
+        <span class="eyebrow">Acceso al sistema</span>
+        <h3>Iniciar sesión</h3>
+        <p>Versión demo orientada a mostrar operación, diseño y control básico de restaurante.</p>
+      </div>
+
+      <form id="loginForm" class="form-grid">
+        <label class="full">
+          Correo
+          <input type="email" id="loginEmail" value="admin@demo.com" required />
+        </label>
+        <label class="full">
+          Contraseña
+          <input type="password" id="loginPassword" value="admin123" required />
+        </label>
+        <div class="full login-help">
+          <p><strong>Administrador:</strong> admin@demo.com</p>
+          <p><strong>Mesera:</strong> mesera@demo.com</p>
+          <p><strong>Clave demo:</strong> admin123 / mesera123</p>
+        </div>
+        <div class="full">
+          <button class="btn btn-primary btn-full" type="submit">Entrar al panel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="orderModal">
+    <div class="modal modal-large">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Gestión de pedido</span>
+          <h3 id="orderModalTitle">Mesa 1</h3>
+        </div>
+        <button class="icon-btn" id="closeOrderModal" aria-label="Cerrar pedido" type="button">✕</button>
+      </div>
+
+      <div class="order-meta-panel">
+        <div class="meta-pill">
+          <span>Responsable</span>
+          <strong id="orderWaiter">-</strong>
+        </div>
+        <div class="meta-pill">
+          <span>Creado</span>
+          <strong id="orderCreatedAt">-</strong>
+        </div>
+        <label class="meta-pill selectable">
+          <span>Método de pago</span>
+          <select id="orderPaymentMethod">
+            <option value="pendiente">Pendiente</option>
+            <option value="efectivo">Efectivo</option>
+            <option value="tarjeta">Tarjeta</option>
+            <option value="transferencia">Transferencia</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid-two modal-grid">
+        <section class="card light-card">
+          <div class="card-header">
+            <div>
+              <span class="section-kicker">Catálogo</span>
+              <h3>Agregar productos</h3>
+            </div>
+            <span class="badge badge-info">Menú</span>
+          </div>
+          <div id="orderMenuList" class="product-selector"></div>
+        </section>
+
+        <section class="card light-card">
+          <div class="card-header">
+            <div>
+              <span class="section-kicker">Pedido</span>
+              <h3>Resumen actual</h3>
+            </div>
+            <span class="badge badge-warning" id="orderStatusBadge">Abierto</span>
+          </div>
+          <div id="currentOrderItems" class="order-items"></div>
+
+          <label class="stacked-field">
+            Nota del pedido
+            <textarea id="orderNotes" rows="3" placeholder="Observaciones para cocina o facturación"></textarea>
+          </label>
+
+          <div class="summary-box">
+            <div><span>Subtotal</span><strong id="orderSubtotal">$0</strong></div>
+            <div><span>Servicio 8%</span><strong id="orderService">$0</strong></div>
+            <div><span>Total</span><strong id="orderTotal">$0</strong></div>
+          </div>
+
+          <div class="action-row wrap-actions">
+            <button class="btn btn-secondary" id="saveOrderDraftBtn" type="button">Guardar borrador</button>
+            <button class="btn btn-primary" id="sendOrderToKitchenBtn" type="button">Enviar a cocina</button>
+            <button class="btn btn-success" id="markOrderPaidBtn" type="button">Marcar pagado</button>
+            <button class="btn btn-ghost" id="printInvoiceBtn" type="button">Imprimir factura</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
